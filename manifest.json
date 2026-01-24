@@ -2,7 +2,7 @@
     "name": "Zakat Pro Finance",
     "short_name": "ZakatPro",
     "description": "Calculateur de Zakat al-Mal",
-    "start_url": "./zakat.html",
+    "start_url": "index.html",
     "theme_color": "#4b5be5",
   "background_color": "#4b5be5",
   "display": "standalone",
