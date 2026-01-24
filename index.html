@@ -19,12 +19,7 @@
             theme: {
                 extend: {
                     colors: {
-                        sage: {
-                            50: '#f0fdf4',
-                            100: '#dcfce7',
-                            600: '#16a34a',
-                            700: '#15803d'
-                        },
+                        sage: { 50: '#f0fdf4', 100: '#dcfce7', 600: '#16a34a', 700: '#15803d' },
                         sand: '#fdfbf7'
                     }
                 }
@@ -33,30 +28,24 @@
     </script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
-        
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: #fdfbf7;
             background-image: radial-gradient(#e5e7eb 0.5px, transparent 0.5px);
             background-size: 24px 24px;
         }
-
         .glass-card {
             background: rgba(255, 255, 255, 0.8);
             backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 1);
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.04);
         }
-
         .dark .glass-card {
             background: rgba(30, 41, 59, 0.7);
             border: 1px solid rgba(255, 255, 255, 0.05);
         }
-
-        input::-webkit-outer-spin-button,
-        input::-webkit-inner-spin-button {
-            -webkit-appearance: none;
-            margin: 0;
+        input::-webkit-outer-spin-button, input::-webkit-inner-spin-button {
+            -webkit-appearance: none; margin: 0;
         }
     </style>
 </head>
@@ -84,101 +73,71 @@
             <div class="space-y-4">
                 <div class="flex justify-between items-end">
                     <label class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Cours de l'argent (1g)</label>
-                    <button onclick="fetchLivePrice()" class="group flex items-center gap-2 text-sage-600 font-bold text-[10px] hover:opacity-80 transition-all">
-                        <svg id="refresh-icon" class="w-3.5 h-3.5 group-active:rotate-180 transition-transform duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
-                        AUTO-SYNC
-                    </button>
+                    <button onclick="fetchLivePrice()" class="text-sage-600 font-bold text-[10px]">AUTO-SYNC</button>
                 </div>
                 <div class="relative group">
                     <input type="number" id="silver-price" step="0.0001" value="0.9124"
-                        class="w-full bg-slate-50 dark:bg-slate-900/50 border-2 border-transparent focus:border-sage-600/20 rounded-3xl p-5 pl-12 text-lg font-bold text-slate-800 dark:text-white outline-none transition-all">
+                        class="w-full bg-slate-50 dark:bg-slate-900/50 border-2 border-transparent focus:border-sage-600/20 rounded-3xl p-5 pl-12 text-lg font-bold text-slate-800 dark:text-white outline-none">
                     <div class="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 font-bold">€</div>
                 </div>
-                <p id="price-date" class="text-[10px] text-slate-400 italic text-center">Synchronisation en cours...</p>
+                <p id="price-date" class="text-[10px] text-slate-400 italic text-center">Mise à jour...</p>
             </div>
 
             <div class="space-y-4">
                 <label class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block text-center">Votre épargne totale</label>
-                <div class="relative">
-                    <input type="number" id="savings" placeholder="0.00"
-                        class="w-full bg-transparent border-none text-center text-6xl font-black text-slate-900 dark:text-white outline-none placeholder:text-slate-200 dark:placeholder:text-slate-800">
-                    <div class="mt-2 h-1 w-24 mx-auto bg-sage-100 dark:bg-slate-800 rounded-full"></div>
-                </div>
+                <input type="number" id="savings" placeholder="0.00"
+                    class="w-full bg-transparent border-none text-center text-6xl font-black text-slate-900 dark:text-white outline-none placeholder:text-slate-200">
             </div>
 
-            <button onclick="calculate()" 
-                class="w-full bg-slate-900 dark:bg-sage-600 text-white font-bold py-6 rounded-3xl shadow-xl hover:scale-[1.02] active:scale-95 transition-all text-lg">
-                Calculer
-            </button>
+            <button onclick="calculate()" class="w-full bg-slate-900 dark:bg-sage-600 text-white font-bold py-6 rounded-3xl shadow-xl">Calculer</button>
 
             <div id="results" class="hidden space-y-8 pt-6">
                 <div class="grid grid-cols-2 gap-4">
-                    <div class="p-5 bg-white dark:bg-slate-800/50 rounded-3xl border border-slate-50 dark:border-slate-800 text-center">
-                        <span class="text-[9px] font-bold text-slate-400 uppercase block mb-1">Seuil (Nisab)</span>
+                    <div class="p-5 bg-white dark:bg-slate-800/50 rounded-3xl text-center">
+                        <span class="text-[9px] font-bold text-slate-400 uppercase block">Seuil (Nisab)</span>
                         <span id="display-nisab" class="text-sm font-bold text-slate-800 dark:text-white">--</span>
                     </div>
-                    <div class="p-5 bg-white dark:bg-slate-800/50 rounded-3xl border border-slate-50 dark:border-slate-800 text-center">
-                        <span class="text-[9px] font-bold text-slate-400 uppercase block mb-1">Taux</span>
+                    <div class="p-5 bg-white dark:bg-slate-800/50 rounded-3xl text-center">
+                        <span class="text-[9px] font-bold text-slate-400 uppercase block">Taux</span>
                         <span class="text-sm font-bold text-slate-800 dark:text-white">2.5 %</span>
                     </div>
                 </div>
-
-                <div class="p-8 bg-sage-50 dark:bg-sage-900/20 rounded-[2rem] text-center relative overflow-hidden">
-                    <div class="relative z-10">
-                        <span class="text-[10px] font-black text-sage-600 uppercase tracking-[0.2em] block mb-2">Montant à verser</span>
-                        <span id="display-zakat" class="text-5xl font-black text-slate-900 dark:text-sage-500 tracking-tighter">--</span>
-                    </div>
+                <div class="p-8 bg-sage-50 dark:bg-sage-900/20 rounded-[2rem] text-center">
+                    <span class="text-[10px] font-black text-sage-600 uppercase block mb-2">Montant à verser</span>
+                    <span id="display-zakat" class="text-5xl font-black text-slate-900 dark:text-sage-500">--</span>
                 </div>
-                
-                <div id="msg-box" class="p-4 rounded-2xl text-center text-xs font-bold uppercase tracking-tight"></div>
+                <div id="msg-box" class="p-4 rounded-2xl text-center text-[10px] font-black uppercase"></div>
             </div>
         </div>
-        
-        <footer class="mt-12 text-center">
-            <p class="text-[11px] text-slate-400 italic">"La richesse ne diminue pas par l'aumône."</p>
-        </footer>
     </main>
 
     <script>
-        // --- INITIALISATION & SERVICE WORKER ---
+        // --- LOGIQUE PWA & SERVICE WORKER ---
         window.onload = () => {
             fetchLivePrice();
-            // Enregistrement du Service Worker pour permettre l'installation PWA
             if ('serviceWorker' in navigator) {
-                const swCode = `self.addEventListener('fetch', (event) => {});`;
-                const blob = new Blob([swCode], {type: 'text/javascript'});
-                const swUrl = URL.createObjectURL(blob);
-                navigator.serviceWorker.register(swUrl).catch(err => console.log("SW error", err));
+                navigator.serviceWorker.register('sw.js')
+                    .then(() => console.log("PWA Ready"))
+                    .catch(err => console.log("SW Error", err));
             }
         };
 
         function toggleTheme() {
-            const html = document.documentElement;
+            document.documentElement.classList.toggle('dark');
             const icon = document.getElementById('theme-icon');
-            if (html.classList.contains('dark')) {
-                html.classList.replace('dark', 'light');
-                icon.innerText = '🌙';
-            } else {
-                html.classList.replace('light', 'dark');
-                icon.innerText = '☀️';
-            }
+            icon.innerText = document.documentElement.classList.contains('dark') ? '☀️' : '🌙';
         }
 
         async function fetchLivePrice() {
-            const icon = document.getElementById('refresh-icon');
-            const dateText = document.getElementById('price-date');
-            if(icon) icon.classList.add('rotate-180');
-            
             try {
                 const res = await fetch('https://api.exchangerate-api.com/v4/latest/XAG');
                 const data = await res.json();
                 const pricePerGram = (1 / data.rates.EUR) / 31.1035;
                 document.getElementById('silver-price').value = pricePerGram.toFixed(4);
-                dateText.innerText = "Synchronisé à " + new Date().toLocaleTimeString();
+                document.getElementById('price-date').innerText = "Sync à " + new Date().toLocaleTimeString();
             } catch (e) {
-                dateText.innerText = "Erreur de synchro, entrez le prix manuellement.";
+                document.getElementById('price-date').innerText = "Mode manuel activé";
             }
-            if(icon) setTimeout(() => icon.classList.remove('rotate-180'), 500);
         }
 
         function calculate() {
@@ -187,7 +146,7 @@
             const nisab = price * 595;
             
             document.getElementById('results').classList.remove('hidden');
-            document.getElementById('display-nisab').innerText = nisab.toLocaleString('fr-FR') + ' €';
+            document.getElementById('display-nisab').innerText = nisab.toLocaleString('fr-FR', { maximumFractionDigits: 2 }) + ' €';
 
             const displayZakat = document.getElementById('display-zakat');
             const msgBox = document.getElementById('msg-box');
