@@ -5,30 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Zakat Pro - Sérénité & Pureté</title>
     
-    <!-- Configuration pour iOS (iPhone/iPad) -->
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Zakat Pro">
     <link rel="apple-touch-icon" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjsngrY4Ltb2PrVr_9wRyjW7ZTIs7krzHgzHYcJ4K-vT62mk8N2orz79wMRPh9ZDYbspVPB_GUZIGQnq01x9HltfzF-llzYUIdYvGq-sZjo6K_Tx2ISiSZ9YyUUu2-s20d5uIk7iQRJIs8aW61mKwCp6Ofjv0BIPh9bL9b-OqBAb6OwZuSDvSC-_rCh1tA/s512/web-app-manifest-512x512.png">
 
-    <!-- Configuration pour Android (Chrome) via le Manifest -->
-    <link rel="manifest" href='data:application/manifest+json,{
-        "name": "Zakat Pro Finance",
-        "short_name": "ZakatPro",
-        "description": "Calculateur de Zakat al-Mal",
-        "start_url": ".",
-        "display": "standalone",
-        "background_color": "#fdfbf7",
-        "theme_color": "#16a34a",
-        "icons": [
-            {
-                "src": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjsngrY4Ltb2PrVr_9wRyjW7ZTIs7krzHgzHYcJ4K-vT62mk8N2orz79wMRPh9ZDYbspVPB_GUZIGQnq01x9HltfzF-llzYUIdYvGq-sZjo6K_Tx2ISiSZ9YyUUu2-s20d5uIk7iQRJIs8aW61mKwCp6Ofjv0BIPh9bL9b-OqBAb6OwZuSDvSC-_rCh1tA/s512/web-app-manifest-512x512.png",
-                "sizes": "512x512",
-                "type": "image/png",
-                "purpose": "any maskable"
-            }
-        ]
-    }'>
+    <link rel="manifest" href="manifest.json">
     
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -71,7 +53,6 @@
             border: 1px solid rgba(255, 255, 255, 0.05);
         }
 
-        /* Supprime les flèches sur les champs nombre pour un look plus propre */
         input::-webkit-outer-spin-button,
         input::-webkit-inner-spin-button {
             -webkit-appearance: none;
@@ -94,16 +75,12 @@
     </nav>
 
     <main class="max-w-md mx-auto px-6 pb-20">
-        
-        <!-- Message de bienvenue -->
         <div class="mb-10 text-center">
             <p class="text-xs font-bold text-sage-600 uppercase tracking-widest mb-2">Pureté de l'épargne</p>
             <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white leading-tight">Calculez votre <br>Zakat al-Mal</h2>
         </div>
 
         <div class="glass-card rounded-[2.5rem] p-8 space-y-10">
-            
-            <!-- Section Cours (Maintenant modifiable par l'user) -->
             <div class="space-y-4">
                 <div class="flex justify-between items-end">
                     <label class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Cours de l'argent (1g)</label>
@@ -113,19 +90,13 @@
                     </button>
                 </div>
                 <div class="relative group">
-                    <!-- L'utilisateur peut taper ici directement -->
                     <input type="number" id="silver-price" step="0.0001" value="0.9124"
                         class="w-full bg-slate-50 dark:bg-slate-900/50 border-2 border-transparent focus:border-sage-600/20 rounded-3xl p-5 pl-12 text-lg font-bold text-slate-800 dark:text-white outline-none transition-all">
                     <div class="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 font-bold">€</div>
-                    <!-- Petit badge pour indiquer que c'est modifiable -->
-                    <div class="absolute right-4 top-1/2 -translate-y-1/2 text-[9px] font-bold bg-white dark:bg-slate-800 px-2 py-1 rounded-lg text-slate-400 border border-slate-100 dark:border-slate-700 pointer-events-none">
-                        MODIFIABLE
-                    </div>
                 </div>
-                <p id="price-date" class="text-[10px] text-slate-400 italic text-center">Vous pouvez ajuster le prix manuellement.</p>
+                <p id="price-date" class="text-[10px] text-slate-400 italic text-center">Synchronisation en cours...</p>
             </div>
 
-            <!-- Saisie de l'épargne -->
             <div class="space-y-4">
                 <label class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block text-center">Votre épargne totale</label>
                 <div class="relative">
@@ -135,13 +106,11 @@
                 </div>
             </div>
 
-            <!-- Bouton Calculer -->
             <button onclick="calculate()" 
-                class="w-full bg-slate-900 dark:bg-sage-600 text-white font-bold py-6 rounded-3xl shadow-xl shadow-slate-900/10 dark:shadow-sage-600/20 hover:scale-[1.02] active:scale-95 transition-all text-lg">
+                class="w-full bg-slate-900 dark:bg-sage-600 text-white font-bold py-6 rounded-3xl shadow-xl hover:scale-[1.02] active:scale-95 transition-all text-lg">
                 Calculer
             </button>
 
-            <!-- Résultats -->
             <div id="results" class="hidden space-y-8 pt-6">
                 <div class="grid grid-cols-2 gap-4">
                     <div class="p-5 bg-white dark:bg-slate-800/50 rounded-3xl border border-slate-50 dark:border-slate-800 text-center">
@@ -159,28 +128,28 @@
                         <span class="text-[10px] font-black text-sage-600 uppercase tracking-[0.2em] block mb-2">Montant à verser</span>
                         <span id="display-zakat" class="text-5xl font-black text-slate-900 dark:text-sage-500 tracking-tighter">--</span>
                     </div>
-                    <svg class="absolute -right-4 -bottom-4 w-32 h-32 text-sage-600/5 rotate-12" fill="currentColor" viewBox="0 0 24 24"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                 </div>
                 
                 <div id="msg-box" class="p-4 rounded-2xl text-center text-xs font-bold uppercase tracking-tight"></div>
             </div>
         </div>
         
-        <footer class="mt-12 text-center space-y-4">
-            <p class="text-[11px] text-slate-400 max-w-[200px] mx-auto leading-relaxed italic">
-                "La richesse ne diminue pas par l'aumône."
-            </p>
+        <footer class="mt-12 text-center">
+            <p class="text-[11px] text-slate-400 italic">"La richesse ne diminue pas par l'aumône."</p>
         </footer>
     </main>
 
     <script>
+        // --- INITIALISATION & SERVICE WORKER ---
         window.onload = () => {
             fetchLivePrice();
-            document.body.style.opacity = '0';
-            setTimeout(() => {
-                document.body.style.transition = 'opacity 1s cubic-bezier(0.4, 0, 0.2, 1)';
-                document.body.style.opacity = '1';
-            }, 50);
+            // Enregistrement du Service Worker pour permettre l'installation PWA
+            if ('serviceWorker' in navigator) {
+                const swCode = `self.addEventListener('fetch', (event) => {});`;
+                const blob = new Blob([swCode], {type: 'text/javascript'});
+                const swUrl = URL.createObjectURL(blob);
+                navigator.serviceWorker.register(swUrl).catch(err => console.log("SW error", err));
+            }
         };
 
         function toggleTheme() {
@@ -200,64 +169,39 @@
             const dateText = document.getElementById('price-date');
             if(icon) icon.classList.add('rotate-180');
             
-            const apis = [
-                'https://api.exchangerate-api.com/v4/latest/XAG',
-                'https://open.er-api.com/v6/latest/XAG'
-            ];
-
-            let success = false;
-            for (const api of apis) {
-                try {
-                    const res = await fetch(api);
-                    const data = await res.json();
-                    const pricePerGram = (1 / data.rates.EUR) / 31.1035;
-                    
-                    // On ne met à jour le champ que si l'utilisateur n'est pas en train de taper dedans
-                    if (document.activeElement !== document.getElementById('silver-price')) {
-                        document.getElementById('silver-price').value = pricePerGram.toFixed(4);
-                    }
-                    
-                    const now = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
-                    dateText.innerText = "Synchronisé à " + now + ". Modifiable manuellement.";
-                    localStorage.setItem('cachedSilverPrice', pricePerGram.toFixed(4));
-                    success = true;
-                    break;
-                } catch (e) { console.warn("API fail", api); }
-            }
-
-            if (!success) {
-                const cached = localStorage.getItem('cachedSilverPrice');
-                dateText.innerText = cached ? "Mode hors-ligne (prix sauvegardé)" : "Entrez le prix manuellement";
+            try {
+                const res = await fetch('https://api.exchangerate-api.com/v4/latest/XAG');
+                const data = await res.json();
+                const pricePerGram = (1 / data.rates.EUR) / 31.1035;
+                document.getElementById('silver-price').value = pricePerGram.toFixed(4);
+                dateText.innerText = "Synchronisé à " + new Date().toLocaleTimeString();
+            } catch (e) {
+                dateText.innerText = "Erreur de synchro, entrez le prix manuellement.";
             }
             if(icon) setTimeout(() => icon.classList.remove('rotate-180'), 500);
         }
 
         function calculate() {
-            // On récupère la valeur actuelle dans le champ (qu'elle vienne de l'API ou de l'utilisateur)
-            const price = parseFloat(document.getElementById('silver-price').value) || 0.91;
+            const price = parseFloat(document.getElementById('silver-price').value) || 0;
             const savings = parseFloat(document.getElementById('savings').value) || 0;
-            
-            // Calcul du Nisab (595 grammes d'argent)
             const nisab = price * 595;
-            const results = document.getElementById('results');
-            const msgBox = document.getElementById('msg-box');
             
-            results.classList.remove('hidden');
-            document.getElementById('display-nisab').innerText = nisab.toLocaleString('fr-FR', { maximumFractionDigits: 2 }) + ' €';
+            document.getElementById('results').classList.remove('hidden');
+            document.getElementById('display-nisab').innerText = nisab.toLocaleString('fr-FR') + ' €';
+
+            const displayZakat = document.getElementById('display-zakat');
+            const msgBox = document.getElementById('msg-box');
 
             if (savings >= nisab) {
-                // Taux de 2.5%
                 const due = savings * 0.025;
-                document.getElementById('display-zakat').innerText = due.toLocaleString('fr-FR', { minimumFractionDigits: 2 }) + ' €';
+                displayZakat.innerText = due.toLocaleString('fr-FR', { minimumFractionDigits: 2 }) + ' €';
                 msgBox.innerText = "La Zakat est due";
-                msgBox.className = "p-4 rounded-2xl text-center text-[10px] font-black uppercase tracking-widest bg-sage-100 text-sage-700 dark:bg-sage-900/30 dark:text-sage-500";
+                msgBox.className = "p-4 rounded-2xl text-center bg-sage-100 text-sage-700 dark:bg-sage-900/30 dark:text-sage-500 font-bold uppercase text-[10px]";
             } else {
-                document.getElementById('display-zakat').innerText = "0.00 €";
+                displayZakat.innerText = "0.00 €";
                 msgBox.innerText = "Seuil non atteint";
-                msgBox.className = "p-4 rounded-2xl text-center text-[10px] font-black uppercase tracking-widest bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400";
+                msgBox.className = "p-4 rounded-2xl text-center bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400 font-bold uppercase text-[10px]";
             }
-
-            if (window.navigator.vibrate) window.navigator.vibrate(10);
         }
     </script>
 </body>
