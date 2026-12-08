@@ -1,0 +1,55 @@
+name: Construire l'APK
+
+# À chaque modification du site (push sur la branche principale), l'APK est reconstruit
+# et publié dans la release « apk-latest » (lien de téléchargement stable).
+on:
+  push:
+    branches: [main, master]
+    paths-ignore: ['README.md']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-apk
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Tester les calculs
+        run: node --test tests/calcul.test.js
+
+      - name: Installer ImageMagick (icônes)
+        run: sudo apt-get update && sudo apt-get install -y imagemagick
+
+      - name: Construire l'APK
+        run: bash android-app/build.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Zakat-apk
+          path: android-app/dist/Zakat.apk
+
+      - name: Publier dans la release « apk-latest »
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete apk-latest --cleanup-tag --yes || true
+          gh release create apk-latest android-app/dist/Zakat.apk \
+            --title "Application Android (APK)" \
+            --notes "APK reconstruit automatiquement le $(date -u +'%d/%m/%Y à %H:%M') UTC (commit ${GITHUB_SHA::7})." \
+            --target "$GITHUB_SHA"

@@ -1,167 +1,189 @@
 <!DOCTYPE html>
-<html lang="fr" class="light">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Zakat Pro - Sérénité & Pureté</title>
-    
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="Zakat Pro">
-    <link rel="apple-touch-icon" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjsngrY4Ltb2PrVr_9wRyjW7ZTIs7krzHgzHYcJ4K-vT62mk8N2orz79wMRPh9ZDYbspVPB_GUZIGQnq01x9HltfzF-llzYUIdYvGq-sZjo6K_Tx2ISiSZ9YyUUu2-s20d5uIk7iQRJIs8aW61mKwCp6Ofjv0BIPh9bL9b-OqBAb6OwZuSDvSC-_rCh1tA/s512/web-app-manifest-512x512.png">
-
-    <link rel="manifest" href="manifest.json">
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        sage: { 50: '#f0fdf4', 100: '#dcfce7', 600: '#16a34a', 700: '#15803d' },
-                        sand: '#fdfbf7'
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #fdfbf7;
-            background-image: radial-gradient(#e5e7eb 0.5px, transparent 0.5px);
-            background-size: 24px 24px;
-        }
-        .glass-card {
-            background: rgba(255, 255, 255, 0.8);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 1);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.04);
-        }
-        .dark .glass-card {
-            background: rgba(30, 41, 59, 0.7);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-        input::-webkit-outer-spin-button, input::-webkit-inner-spin-button {
-            -webkit-appearance: none; margin: 0;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcul de la zakât</title>
+<meta name="claude:search" content="Calculateur complet de la zakât en français : argent, or, commerce, bétail, récoltes, zakât al-fitr, date d'échéance hégirienne et suivi des versements. Thème bleu nuit et or, fonctionne hors ligne.">
+<meta name="description" content="Calcul complet de la zakât : épargne, or et argent, commerce, bétail, récoltes, zakât al-fitr. Fonctionne hors ligne, rien n'est envoyé.">
+<meta name="theme-color" content="#162538">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('zakat-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
-<body class="dark:bg-slate-950 transition-colors duration-700">
+<body>
+<header class="tete"><div class="cadre">
+  <div><h1>Calcul de la zakât</h1><p>Selon « Al-Moulakhkhas Al-Fiqhi » du Cheikh Sâlih Al-Fawzân</p></div>
+  <button id="theme" class="discret" type="button">Thème sombre</button>
+</div></header>
 
-    <nav class="max-w-md mx-auto p-8 flex justify-between items-center">
-        <div class="flex items-center gap-3">
-            <div class="w-10 h-10 bg-sage-600 rounded-2xl flex items-center justify-center rotate-3 shadow-lg shadow-sage-600/20">
-                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-            </div>
-            <h1 class="text-xl font-extrabold tracking-tight text-slate-800 dark:text-white">Zakat<span class="text-sage-600">Pro</span></h1>
-        </div>
-        <button onclick="toggleTheme()" class="p-3 bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 active:scale-90 transition-all">
-            <span id="theme-icon">🌙</span>
-        </button>
-    </nav>
+<nav class="onglets" aria-label="Sections"><div class="cadre" role="tablist">
+  <button role="tab" data-vue="biens">Biens</button><button role="tab" data-vue="betail">Bétail</button><button role="tab" data-vue="terre">Récoltes</button><button role="tab" data-vue="fitr">Al-Fitr</button><button role="tab" data-vue="suivi">Suivi</button><button role="tab" data-vue="regles">Règles</button>
+</div></nav>
 
-    <main class="max-w-md mx-auto px-6 pb-20">
-        <div class="mb-10 text-center">
-            <p class="text-xs font-bold text-sage-600 uppercase tracking-widest mb-2">Pureté de l'épargne</p>
-            <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white leading-tight">Calculez votre <br>Zakat al-Mal</h2>
-        </div>
+<main class="cadre">
+<div class="vues">
 
-        <div class="glass-card rounded-[2.5rem] p-8 space-y-10">
-            <div class="space-y-4">
-                <div class="flex justify-between items-end">
-                    <label class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Cours de l'argent (1g)</label>
-                    <button onclick="fetchLivePrice()" class="text-sage-600 font-bold text-[10px]">AUTO-SYNC</button>
-                </div>
-                <div class="relative group">
-                    <input type="number" id="silver-price" step="0.0001" value="0.9124"
-                        class="w-full bg-slate-50 dark:bg-slate-900/50 border-2 border-transparent focus:border-sage-600/20 rounded-3xl p-5 pl-12 text-lg font-bold text-slate-800 dark:text-white outline-none">
-                    <div class="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 font-bold">€</div>
-                </div>
-                <p id="price-date" class="text-[10px] text-slate-400 italic text-center">Mise à jour...</p>
-            </div>
+<section id="v-biens">
+  <div class="bloc">
+    <h2>Cours du jour</h2>
+    <div class="duo">
+      <label>Or pur, le gramme<span class="champ"><input id="prixOr" inputmode="decimal" autocomplete="off"><i>€</i></span></label>
+      <label>Argent pur, le gramme<span class="champ"><input id="prixArgent" inputmode="decimal" autocomplete="off"><i>€</i></span></label>
+    </div>
+    <p class="note" id="etatPrix" role="status"></p>
+    <button id="majPrix" type="button" class="second">Actualiser les cours</button>
+  </div>
 
-            <div class="space-y-4">
-                <label class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block text-center">Votre épargne totale</label>
-                <input type="number" id="savings" placeholder="0.00"
-                    class="w-full bg-transparent border-none text-center text-6xl font-black text-slate-900 dark:text-white outline-none placeholder:text-slate-200">
-            </div>
+  <div class="bloc">
+    <h2>Argent et épargne</h2>
+    <p class="note">Indiquez ce que vous possédez au jour de votre échéance. Ne comptez pas deux fois la même somme.</p>
+    <label>Espèces et comptes courants<span class="champ"><input id="comptes" inputmode="decimal" autocomplete="off"><i>€</i></span></label>
+    <label>Épargne (livrets, comptes, devises)<span class="champ"><input id="epargne" inputmode="decimal" autocomplete="off"><i>€</i></span></label>
+    <label>Intérêts bancaires compris dans ces sommes<small>Retirés du calcul : c'est du ribâ, un bien illicite dont il faut se débarrasser. On ne paie pas la zakât avec.</small><span class="champ"><input id="interets" inputmode="decimal" autocomplete="off"><i>− €</i></span></label>
+    <label>Loyers encaissés et encore en votre possession<small>La zakât porte sur les loyers, pas sur la valeur du bien loué.</small><span class="champ"><input id="loyers" inputmode="decimal" autocomplete="off"><i>€</i></span></label>
+    <label>Argent prêté à une personne solvable qui reconnaît sa dette<small>À compter chaque année.</small><span class="champ"><input id="creances" inputmode="decimal" autocomplete="off"><i>€</i></span></label>
+    <label>Créance difficile récupérée cette année<small>Débiteur en difficulté : une seule année de zakât, au moment où vous récupérez l'argent.</small><span class="champ"><input id="recuperees" inputmode="decimal" autocomplete="off"><i>€</i></span></label>
+  </div>
 
-            <button onclick="calculate()" class="w-full bg-slate-900 dark:bg-sage-600 text-white font-bold py-6 rounded-3xl shadow-xl">Calculer</button>
+  <div class="bloc">
+    <h2>Or et argent métal</h2>
+    <p class="note">Pesez le métal sans les pierres. L'or porté par un homme, qui lui est interdit, se compte en « Épargne ou non porté ».</p>
+    <div id="metaux"></div>
+    <div class="rang"><button type="button" class="second" data-ajout="or">Ajouter de l'or</button><button type="button" class="second" data-ajout="argent">Ajouter de l'argent</button></div>
+    <fieldset><legend>Bijoux portés par une femme</legend>
+      <label class="radio"><input type="radio" name="bijouxDus" value="non"><span>Pas de zakât<small>Avis de la majorité, retenu dans Al-Moulakhkhas Al-Fiqhi.</small></span></label>
+      <label class="radio"><input type="radio" name="bijouxDus" value="oui"><span>Zakât due<small>Avis du Cheikh Ibn Bâz.</small></span></label>
+    </fieldset>
+  </div>
 
-            <div id="results" class="hidden space-y-8 pt-6">
-                <div class="grid grid-cols-2 gap-4">
-                    <div class="p-5 bg-white dark:bg-slate-800/50 rounded-3xl text-center">
-                        <span class="text-[9px] font-bold text-slate-400 uppercase block">Seuil (Nisab)</span>
-                        <span id="display-nisab" class="text-sm font-bold text-slate-800 dark:text-white">--</span>
-                    </div>
-                    <div class="p-5 bg-white dark:bg-slate-800/50 rounded-3xl text-center">
-                        <span class="text-[9px] font-bold text-slate-400 uppercase block">Taux</span>
-                        <span class="text-sm font-bold text-slate-800 dark:text-white">2.5 %</span>
-                    </div>
-                </div>
-                <div class="p-8 bg-sage-50 dark:bg-sage-900/20 rounded-[2rem] text-center">
-                    <span class="text-[10px] font-black text-sage-600 uppercase block mb-2">Montant à verser</span>
-                    <span id="display-zakat" class="text-5xl font-black text-slate-900 dark:text-sage-500">--</span>
-                </div>
-                <div id="msg-box" class="p-4 rounded-2xl text-center text-[10px] font-black uppercase"></div>
-            </div>
-        </div>
-    </main>
+  <div class="bloc">
+    <h2>Commerce</h2>
+    <p class="note">Prenez la valeur de vente au jour de l'échéance, pas le prix d'achat.</p>
+    <label>Stock et marchandises à vendre<span class="champ"><input id="stock" inputmode="decimal" autocomplete="off"><i>€</i></span></label>
+    <label>Autres biens achetés pour être revendus<small>Terrain, logement, véhicule, actions licites, bétail de négoce.</small><span class="champ"><input id="revente" inputmode="decimal" autocomplete="off"><i>€</i></span></label>
+  </div>
 
-    <script>
-        // --- LOGIQUE PWA & SERVICE WORKER ---
-        window.onload = () => {
-            fetchLivePrice();
-            if ('serviceWorker' in navigator) {
-                navigator.serviceWorker.register('sw.js')
-                    .then(() => console.log("PWA Ready"))
-                    .catch(err => console.log("SW Error", err));
-            }
-        };
+  <div class="bloc">
+    <h2>Vos dettes</h2>
+    <fieldset><legend>Faut-il les déduire ?</legend>
+      <label class="radio"><input type="radio" name="deduireDettes" value="non"><span>Non, la dette n'empêche pas la zakât<small>Avis du Cheikh Ibn Bâz. Ce que vous remboursez avant l'échéance ne compte plus dans vos biens.</small></span></label>
+      <label class="radio"><input type="radio" name="deduireDettes" value="oui"><span>Oui, les déduire<small>Autre avis parmi les savants.</small></span></label>
+    </fieldset>
+    <label id="lDettes">Montant de vos dettes<span class="champ"><input id="dettes" inputmode="decimal" autocomplete="off"><i>− €</i></span></label>
+  </div>
 
-        function toggleTheme() {
-            document.documentElement.classList.toggle('dark');
-            const icon = document.getElementById('theme-icon');
-            icon.innerText = document.documentElement.classList.contains('dark') ? '☀️' : '🌙';
-        }
+  <div class="bloc">
+    <h2>Seuil de l'or</h2>
+    <fieldset><legend>Vingt mithqâls valent</legend>
+      <label class="radio"><input type="radio" name="nisabOr" value="85"><span>85 grammes<small>Poids retenu dans les notes de la traduction française d'Al-Moulakhkhas Al-Fiqhi.</small></span></label>
+      <label class="radio"><input type="radio" name="nisabOr" value="92"><span>92 grammes<small>Estimation du Cheikh Ibn Bâz.</small></span></label>
+    </fieldset>
+  </div>
+  <button type="button" class="second" id="raz">Effacer toutes les saisies</button>
+</section>
 
-        async function fetchLivePrice() {
-            try {
-                const res = await fetch('https://api.exchangerate-api.com/v4/latest/XAG');
-                const data = await res.json();
-                const pricePerGram = (1 / data.rates.EUR) / 31.1035;
-                document.getElementById('silver-price').value = pricePerGram.toFixed(4);
-                document.getElementById('price-date').innerText = "Sync à " + new Date().toLocaleTimeString();
-            } catch (e) {
-                document.getElementById('price-date').innerText = "Mode manuel activé";
-            }
-        }
+<section id="v-betail" hidden>
+  <div class="bloc">
+    <h2>Bétail qui pâture</h2>
+    <label class="radio"><input type="checkbox" id="saima"><span>Mes bêtes paissent librement la plus grande partie de l'année, et je les garde pour le lait et la reproduction<small>Sans ces deux conditions, pas de zakât sur le bétail. Des bêtes destinées à la vente se comptent dans « Commerce ».</small></span></label>
+    <label>Moutons et chèvres<span class="champ"><input id="ovins" inputmode="numeric" autocomplete="off"><i>têtes</i></span></label><p class="sortie" id="rOvins"></p>
+    <label>Bovins<span class="champ"><input id="bovins" inputmode="numeric" autocomplete="off"><i>têtes</i></span></label><p class="sortie" id="rBovins"></p>
+    <label>Chameaux<span class="champ"><input id="chameaux" inputmode="numeric" autocomplete="off"><i>têtes</i></span></label><p class="sortie" id="rChameaux"></p>
+    <p class="note">Comptez les petits nés dans l'année si le troupeau avait déjà atteint le seuil. On donne une bête de qualité moyenne, ni vieille ni défectueuse.</p>
+  </div>
+  <div class="bloc"><h2>Âge des bêtes à donner</h2>
+    <dl><dt>Brebis, chèvre</dt><dd>mouton de 6 mois révolus ; chèvre d'un an révolu</dd><dt>Tabîʿ, tabîʿah</dt><dd>bovin d'un an révolu</dd><dt>Musinnah</dt><dd>vache de 2 ans révolus</dd><dt>Bint makhâd</dt><dd>chamelle d'un an révolu</dd><dt>Bint labûn, ibn labûn</dt><dd>chamelle, chameau de 2 ans révolus</dd><dt>Hiqqah</dt><dd>chamelle de 3 ans révolus</dd><dt>Jadhaʿah</dt><dd>chamelle de 4 ans révolus</dd></dl></div>
+</section>
 
-        function calculate() {
-            const price = parseFloat(document.getElementById('silver-price').value) || 0;
-            const savings = parseFloat(document.getElementById('savings').value) || 0;
-            const nisab = price * 595;
-            
-            document.getElementById('results').classList.remove('hidden');
-            document.getElementById('display-nisab').innerText = nisab.toLocaleString('fr-FR', { maximumFractionDigits: 2 }) + ' €';
+<section id="v-terre" hidden>
+  <div class="bloc">
+    <h2>Grains et fruits qui se conservent</h2>
+    <p class="note">Poids net, grains nettoyés et fruits secs. La zakât est due à la récolte, sans attendre une année. Les légumes et les fruits frais en sont exemptés.</p>
+    <div id="recoltes"></div>
+    <button type="button" class="second" id="ajoutRecolte">Ajouter une récolte</button>
+    <fieldset><legend>Seuil de 5 wasqs, soit 300 sâʿ</legend>
+      <label class="radio"><input type="radio" name="nisabKg" value="900"><span>900 kg<small>Sâʿ d'environ 3 kg, comme dans Al-Moulakhkhas Al-Fiqhi pour le miel.</small></span></label>
+      <label class="radio"><input type="radio" name="nisabKg" value="612"><span>612 kg<small>Sâʿ de 2,04 kg de bon blé, estimation du Cheikh Ibn ʿUthaymîn. Plus prudent.</small></span></label>
+    </fieldset>
+  </div>
+  <div class="bloc">
+    <h2>Miel, minerais et trésor</h2>
+    <label>Miel récolté<small>Un dixième à partir de 30 sâʿ, environ 90 kg.</small><span class="champ"><input id="miel" inputmode="decimal" autocomplete="off"><i>kg</i></span></label><p class="sortie" id="rMiel"></p>
+    <label>Minerais extraits, en valeur<small>2,5 % dès l'extraction, si la valeur atteint le seuil.</small><span class="champ"><input id="minerais" inputmode="decimal" autocomplete="off"><i>€</i></span></label><p class="sortie" id="rMinerais"></p>
+    <label>Rikâz, en valeur<small>Trésor enfoui de l'époque préislamique : un cinquième, quelle que soit la quantité. Sans marque ou avec une marque musulmane, c'est un objet trouvé.</small><span class="champ"><input id="rikaz" inputmode="decimal" autocomplete="off"><i>€</i></span></label><p class="sortie" id="rRikaz"></p>
+  </div>
+</section>
 
-            const displayZakat = document.getElementById('display-zakat');
-            const msgBox = document.getElementById('msg-box');
+<section id="v-fitr" hidden>
+  <div class="bloc">
+    <h2>Zakât al-Fitr</h2>
+    <label>Vous et les personnes à votre charge<small>Hommes, femmes et enfants musulmans.</small><span class="champ"><input id="personnes" inputmode="numeric" autocomplete="off"><i>pers.</i></span></label>
+    <label>Enfants à naître<small>Recommandé, non obligatoire.</small><span class="champ"><input id="foetus" inputmode="numeric" autocomplete="off"><i>pers.</i></span></label>
+    <p class="grand" id="rFitr"></p>
+    <p class="note">Un sâʿ par personne, compté ici à 3 kg par précaution. Le poids réel varie selon l'aliment.</p>
+  </div>
+  <div class="bloc"><h2>Comment la donner</h2>
+    <dl><dt>Quoi</dt><dd>La nourriture de base du pays : riz, blé, farine, dattes, raisins secs…</dd><dt>En argent</dt><dd>Non valide selon Al-Moulakhkhas Al-Fiqhi : c'est contraire à la Sunna.</dd><dt>Quand</dt><dd>Du coucher du soleil la veille de l'Aïd jusqu'à la prière, de préférence le matin avant la prière. Un ou deux jours avant, c'est permis.</dd><dt>En retard</dt><dd>Elle reste due, et la retarder après la prière est un péché.</dd></dl></div>
+</section>
 
-            if (savings >= nisab) {
-                const due = savings * 0.025;
-                displayZakat.innerText = due.toLocaleString('fr-FR', { minimumFractionDigits: 2 }) + ' €';
-                msgBox.innerText = "La Zakat est due";
-                msgBox.className = "p-4 rounded-2xl text-center bg-sage-100 text-sage-700 dark:bg-sage-900/30 dark:text-sage-500 font-bold uppercase text-[10px]";
-            } else {
-                displayZakat.innerText = "0.00 €";
-                msgBox.innerText = "Seuil non atteint";
-                msgBox.className = "p-4 rounded-2xl text-center bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400 font-bold uppercase text-[10px]";
-            }
-        }
-    </script>
+<section id="v-suivi" hidden>
+  <div class="bloc">
+    <h2>Votre échéance</h2>
+    <label>Date à laquelle vos biens ont atteint le seuil<small>Ou la date de votre dernière zakât annuelle. Si vos biens repassent sous le seuil, l'année recommence quand ils l'atteignent à nouveau.</small><span class="champ"><input id="debut" type="date"></span></label>
+    <p class="grand" id="rEcheance"></p>
+    <p class="note">Calendrier Umm al-Qurâ. Un jour d'écart est possible avec l'observation de la lune.</p>
+  </div>
+  <div class="bloc">
+    <h2>Zakâts enregistrées</h2>
+    <p class="note">Enregistrez le montant avant de commencer à verser : il reste fixe, même si vos comptes baissent ensuite.</p>
+    <button type="button" id="enregistrer">Enregistrer la zakât calculée</button><p class="note" id="msgSuivi" role="status"></p>
+    <div id="dossiers"></div>
+  </div>
+</section>
+
+<section id="v-regles" hidden>
+  <div class="bloc">
+    <h2>L'ordre d'Allah</h2>
+    <p>Allah le Très-Haut a dit :</p>
+    <blockquote lang="ar" dir="rtl">﴿ خُذْ مِنْ أَمْوَالِهِمْ صَدَقَةً تُطَهِّرُهُمْ وَتُزَكِّيهِمْ بِهَا ﴾ [التوبة: ١٠٣]</blockquote>
+    <p>« Prélève de leurs biens une aumône par laquelle tu les purifies et les bénis. » [At-Tawbah : 103]</p>
+  </div>
+  <div class="bloc"><h2>Qui doit la zakât</h2><p>Le musulman qui possède pleinement le seuil (nisâb) pendant une année lunaire. Elle est due aussi sur les biens de l'enfant et du fou ; leur tuteur la verse. Les récoltes, le miel, les minerais et le rikâz n'attendent pas l'année.</p><p>La maison habitée, la voiture, les meubles, les vêtements et les outils de travail n'y sont pas soumis.</p></div>
+  <div class="bloc"><h2>Comment le seuil est calculé ici</h2>
+    <p>L'or a son seuil : 85 g (ou 92 g). L'argent métal a le sien : 595 g. Pour les billets et les marchandises, on retient la valeur du plus bas des deux, l'avantage allant aux pauvres.</p>
+    <p>Quand vous possédez plusieurs sortes de biens, chacun compte pour la fraction de son propre seuil, et la zakât est due dès que le total atteint 100 %. Ainsi, 50 g d'or seuls ne sont pas imposables, même si leur prix dépasse le seuil de l'argent.</p>
+    <p>D'autres additionnent simplement les valeurs en euros. Si les deux méthodes donnent un résultat différent, le calculateur vous le signale.</p></div>
+  <div class="bloc"><h2>À qui la donner</h2>
+    <p>Allah le Très-Haut a dit :</p>
+    <blockquote lang="ar" dir="rtl">﴿ إِنَّمَا الصَّدَقَاتُ لِلْفُقَرَاءِ وَالْمَسَاكِينِ وَالْعَامِلِينَ عَلَيْهَا وَالْمُؤَلَّفَةِ قُلُوبُهُمْ وَفِي الرِّقَابِ وَالْغَارِمِينَ وَفِي سَبِيلِ اللهِ وَابْنِ السَّبِيلِ فَرِيضَةً مِنَ اللهِ وَاللهُ عَلِيمٌ حَكِيمٌ ﴾ [التوبة: ٦٠]</blockquote>
+    <p>« Les aumônes ne sont destinées qu'aux pauvres, aux indigents, à ceux qui y travaillent, à ceux dont les cœurs sont à gagner, à l'affranchissement des esclaves, à ceux qui sont lourdement endettés, dans le sentier d'Allah, et au voyageur en détresse. C'est là une obligation d'Allah ! Et Allah est Omniscient et Sage. » [At-Tawbah : 60]</p>
+    <p>On peut tout donner à une seule de ces catégories, et même à une seule personne. La construction de mosquées ou d'écoles n'en fait pas partie.</p></div>
+  <div class="bloc"><h2>En la versant</h2><p>L'intention est obligatoire. On la verse dès qu'elle est due, sans retard injustifié. La donner d'avance est permis, jusqu'à deux ans, si le seuil est atteint.</p></div>
+  <div class="bloc"><h2>Sources</h2><ul>
+    <li><a href="https://almeldawy.github.io/Al-Moulakhkhas-Al-Fiqhi/kitab-3/index.html">Al-Moulakhkhas Al-Fiqhi, livre de la Zakât</a></li>
+    <li><a href="https://binbaz.org.sa/fatwas/5769">Ibn Bâz : bijoux et seuil de 92 g</a> (Majmûʿ al-Fatâwâ 14/120)</li>
+    <li><a href="https://binbaz.org.sa/fatwas/5724">Ibn Bâz : la dette n'empêche pas la zakât</a> (14/50)</li>
+    <li><a href="https://binbaz.org.sa/fatwas/5774">Ibn Bâz : seuil des billets de banque</a> (14/125)</li>
+    <li><a href="https://islamqa.info/ar/answers/251794">IslamQA : pas de zakât sur les intérêts bancaires</a></li></ul>
+    <p class="note">Ce site aide au calcul. Pour un cas particulier, interrogez un savant.</p></div>
+</section>
+</div>
+
+<aside id="resultat" aria-label="Résultat">
+  <div class="anneau"><svg id="anneau" viewBox="0 0 240 240" aria-hidden="true"></svg><div><span>Zakât due</span><strong id="montant"></strong><span id="sous"></span></div></div>
+  <p id="verdict" role="status"></p>
+  <div class="jauge"><i id="jauge"></i></div>
+  <table><tbody id="detail"></tbody></table>
+  <div class="rang"><button type="button" id="copier" class="clair">Copier le résumé</button><button type="button" id="imprimer" class="clair">Imprimer</button></div>
+  <p class="prive">Vos montants restent sur cet appareil.</p>
+</aside>
+</main>
+<a class="barre" href="#resultat" id="barre"><span id="barreTxt">Zakât due</span><strong id="barreMontant"></strong></a>
+<script src="assets/calcul.js"></script>
+<script src="assets/app.js"></script>
 </body>
 </html>
