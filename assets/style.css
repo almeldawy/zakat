@@ -42,3 +42,8 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:16px}td{p
 @media(min-width:901px){aside{max-height:calc(100vh - 90px);overflow-y:auto}}
 @media(max-width:480px){#metaux .duo,#recoltes .duo{grid-template-columns:1fr;gap:0}}
 @media print{aside{max-height:none;overflow:visible}}
+.avis{margin-top:22px;background:var(--carte);border:2px solid var(--or);border-left-width:8px;border-radius:10px;padding:18px 20px}.avis h2{color:var(--accent);margin-bottom:10px}.avis h2::before{content:"⚠ "}.avis p{margin-bottom:10px}.avis>:last-child{margin-bottom:0}
+.avis .ar{font:400 25px/1.9 Amiri,serif;text-align:right;margin:4px 0 6px}.avis .trad{font-style:italic}
+.avis+main{padding-top:20px}
+@media(max-width:480px){.avis{padding:14px 15px}.avis .ar{font-size:22px}}
+@media print{.avis{border-color:#000;break-inside:avoid}}
